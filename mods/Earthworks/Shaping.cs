@@ -116,7 +116,7 @@ sealed class Shaping(ModTerrain terrain)
         if (!EarthworksMod.Settings.Shape) return;
         if (projects.Count >= MaxProjects)
         {
-            Tell(frame, building.Id, $"Earthworks: at most {MaxProjects} projects a save; this one changes nothing.");
+            Tell(frame, building.Id, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Земляные работы: максимум проектов в одном сохранении — {MaxProjects}. Этот проект не изменит рельеф." : $"Earthworks: at most {MaxProjects} projects a save; this one changes nothing."));
             return;
         }
 
@@ -124,7 +124,7 @@ sealed class Shaping(ModTerrain terrain)
         var (project, shape) = Shapes.Make(wanted, new Ground(terrain), levels);
         if (shape.Patch is not { } patch)
         {
-            string text = $"{Name(project)} not shaped: {shape.Refusal}. Dismantle it, or change its size.";
+            string text = (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{Name(project)}: рельеф не изменён. Причина: {shape.Refusal}. Разберите объект или измените его размер." : $"{Name(project)} not shaped: {shape.Refusal}. Dismantle it, or change its size.");
             Tell(frame, $"{building.Id}|{wanted.Width}|{wanted.Depth}", text);
             return;
         }
@@ -156,8 +156,7 @@ sealed class Shaping(ModTerrain terrain)
     {
         if (shape.Cut <= 180 && shape.Fill <= 180) return;
 
-        frame.Notify(string.Create(CultureInfo.InvariantCulture,
-            $"{Name(project)}: cut up to {shape.Cut / 10:0.0} m, fill up to {shape.Fill / 10:0.0} m. Check the ground round it."));
+        frame.Notify((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? string.Create(CultureInfo.InvariantCulture, $"{Name(project)}: выемка до {shape.Cut / 10:0.0} м, насыпь до {shape.Fill / 10:0.0} м. Проверьте рельеф вокруг объекта.") : string.Create(CultureInfo.InvariantCulture, $"{Name(project)}: cut up to {shape.Cut / 10:0.0} m, fill up to {shape.Fill / 10:0.0} m. Check the ground round it.")));
     }
 
     void Tell(ModFrame frame, string key, string text)

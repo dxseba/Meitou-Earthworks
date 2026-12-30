@@ -45,12 +45,12 @@ sealed class AreaPanel : IUiExtension
     {
         bool road = kind == "Passage";
         float least = road ? EarthworksSettings.RoadNarrowest : EarthworksSettings.Least;
-        yield return new UiBuildingAction($"Width: {Metres(size.X)} m", $"Widen the area by 7.2 m (back to {Metres(least)} m after 115.2 m).",
+        yield return new UiBuildingAction((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Ширина: {Metres(size.X)} м" : $"Width: {Metres(size.X)} m"), (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Увеличить ширину на 7,2 м. После 115,2 м ширина вернётся к {Metres(least)} м." : $"Widen the area by 7.2 m (back to {Metres(least)} m after 115.2 m)."),
             () => context.Enqueue(new SetAreaCommand(site, Next(size.X, least, EarthworksSettings.Most), size.Y) { Tick = context.Tick }));
 
         string name = road ? "Length" : "Depth";
         float most = road ? EarthworksSettings.RoadLongest : EarthworksSettings.Most;
-        yield return new UiBuildingAction($"{name}: {Metres(size.Y)} m", $"Lengthen the area (back to 14.4 m after {Metres(most)} m).",
+        yield return new UiBuildingAction($"{name}: {Metres(size.Y)} m", (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Увеличить длину. После {Metres(most)} м длина вернётся к 14,4 м." : $"Lengthen the area (back to 14.4 m after {Metres(most)} m)."),
             () => context.Enqueue(new SetAreaCommand(site, size.X, Next(size.Y, EarthworksSettings.Least, most)) { Tick = context.Tick }));
     }
 
@@ -63,14 +63,14 @@ sealed class AreaPanel : IUiExtension
         void Set(float height) => context.Enqueue(new SetLevelCommand(site, height) { Tick = context.Tick });
 
         string how = level.Auto ? "automatic" : "chosen";
-        yield return new UiBuildingAction($"Raise floor: {Metres(level.Target)} m", $"Raise the floor by 1.8 m (its height is {how}).",
+        yield return new UiBuildingAction((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Поднять пол: {Metres(level.Target)} м" : $"Raise floor: {Metres(level.Target)} m"), (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Поднять пол на 1,8 м. Текущая высота: {how}." : $"Raise the floor by 1.8 m (its height is {how})."),
             () => Set(level.Target + Rise));
         yield return new UiBuildingAction("Lower floor", "Lower the floor by 1.8 m.", () => Set(level.Target - Rise));
 
         var next = projects.Values.Where(p => p.Kind == ProjectKind.Leveling && p.Site != site && level.Near(p))
             .OrderBy(p => MathF.Abs(p.Target - level.Target)).FirstOrDefault();
         if (next is not null && next.Target != level.Target)
-            yield return new UiBuildingAction($"Match floor: {Metres(next.Target)} m", "Take the height of the nearest floor beside this one.",
+            yield return new UiBuildingAction((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Выровнять пол: {Metres(next.Target)} м" : $"Match floor: {Metres(next.Target)} m"), "Take the height of the nearest floor beside this one.",
                 () => Set(next.Target));
 
         if (!level.Auto) yield return new UiBuildingAction("Automatic height", "Level at the ground's height at the centre.", () => Set(float.NaN));

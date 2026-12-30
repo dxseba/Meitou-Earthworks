@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Lower floor"
+msgstr "Опустить пол"
+
+msgid "Lower the floor by 1.8 m."
+msgstr "Опустить пол на 1,8 м."
+
+msgid "Take the height of the nearest floor beside this one."
+msgstr "Возьмем высоту ближайшего этажа рядом с этим."
+
+msgid "Automatic height"
+msgstr "Автоматическая высота"
+
+msgid "Level at the ground's height at the centre."
+msgstr "Уровень на высоте земли в центре."
+
+
+msgid "Shape the ground"
+msgstr "Изменить рельеф"
+
+msgid "A Leveling levels its area and a Passage cuts a straight road as soon as they are placed (the ground "
+msgstr "Уровни выравнивания его площадь и проход перерезает прямую дорогу, как только они размещены (земля) "
+
+msgid "comes back if the building goes before it is complete)."
+msgstr "Возвращается, если здание будет построено до его завершения."
+
+msgid "Clear scenery"
+msgstr "Ясные пейзажи"
+
+msgid "Earthworks buildings clear the trees and rocks in their area (iron and copper stay)."
+msgstr "Здания земляных работ очищают деревья и скалы в их районе (остановка железа и меди)."
+
+msgid "Default width"
+msgstr "Ширина по умолчанию"
+
+msgid "A new Earthworks area's width across the building, in game units (10 to a metre). Change one built area from its "
+msgstr "Ширина новой зоны Earthworks по всему зданию, в игровых единицах (10 метров). Изменить построенный участок с его "
+
+msgid "building's panel."
+msgstr "панель здания."
+
+msgid "Default depth"
+msgstr "Глубина по умолчанию"
+
+msgid "A new Earthworks area's depth along the building's facing, in game units."
+msgstr "Глубина нового участка Земных работ вдоль облицовки здания, в игровых единицах."
+
+msgid "Shovel"
+msgstr "лопата"
+
+msgid "Engineers working an Earthworks site hold the original's shovel."
+msgstr "Инженеры, работающие на земле, держат лопату оригинала."
+
+msgid "steeper than 35°"
+msgstr "круче, чем 35°"
+
+msgid "its height is outside the map's"
+msgstr "Его высота находится за пределами карты."

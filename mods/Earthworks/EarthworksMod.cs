@@ -16,6 +16,7 @@ public sealed class EarthworksMod : IMod
 
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         context.AddSettings(Settings);
         Clearings.Log = context.LogError;
         Clearings.Towns = [.. context.Population.Sites.Select(s => (new System.Numerics.Vector2(s.Position.X, s.Position.Z), s.Town.NoFoliageRange))];
